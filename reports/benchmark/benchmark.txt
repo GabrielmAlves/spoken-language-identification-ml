@@ -1,0 +1,174 @@
+data: 2026-11-26T18:10:49-03:00
+SO: Linux 5.15.133.1-microsoft-standard-WSL2 x86_64 | Ubuntu 24.04.1 LTS
+commit: e0537bc
+
+=== threads=1 processo 1/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: 1
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 105.10 ms
+  criação da sessão ORT: 28.55 ms | tabelas DFT/Mel: 0.25 ms | primeira inferência completa: 76.28 ms
+pico de memória (VmHWM): 84872 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.12     1.11     1.26
+  log-Mel          19.03    18.83    20.37
+  Session::Run     54.03    53.63    56.54
+  total            74.18    73.78    78.45
+
+=== threads=1 processo 2/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: 1
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 104.03 ms
+  criação da sessão ORT: 27.66 ms | tabelas DFT/Mel: 0.22 ms | primeira inferência completa: 76.13 ms
+pico de memória (VmHWM): 86012 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.17     1.13     1.32
+  log-Mel          19.36    19.17    20.51
+  Session::Run     54.77    54.47    57.03
+  total            75.29    74.86    79.46
+
+=== threads=1 processo 3/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: 1
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 104.79 ms
+  criação da sessão ORT: 27.69 ms | tabelas DFT/Mel: 0.24 ms | primeira inferência completa: 76.84 ms
+pico de memória (VmHWM): 83984 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.12     1.10     1.28
+  log-Mel          19.00    18.79    20.17
+  Session::Run     53.76    53.42    55.88
+  total            73.88    73.38    76.57
+
+=== threads=1 processo 4/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: 1
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 101.53 ms
+  criação da sessão ORT: 26.18 ms | tabelas DFT/Mel: 0.23 ms | primeira inferência completa: 75.11 ms
+pico de memória (VmHWM): 83964 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.16     1.13     1.32
+  log-Mel          19.47    19.19    21.15
+  Session::Run     55.21    54.55    59.53
+  total            75.83    74.97    82.76
+
+=== threads=1 processo 5/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: 1
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 107.67 ms
+  criação da sessão ORT: 30.15 ms | tabelas DFT/Mel: 0.22 ms | primeira inferência completa: 77.29 ms
+pico de memória (VmHWM): 84044 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.15     1.11     1.33
+  log-Mel          19.22    18.87    20.90
+  Session::Run     54.07    53.76    56.17
+  total            74.43    73.95    78.89
+
+=== threads=0 processo 1/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: padrão
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 87.68 ms
+  criação da sessão ORT: 42.94 ms | tabelas DFT/Mel: 0.24 ms | primeira inferência completa: 44.49 ms
+pico de memória (VmHWM): 86436 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.24     1.22     1.42
+  log-Mel          21.70    21.57    22.85
+  Session::Run     16.13    15.49    19.46
+  total            39.07    38.64    42.54
+
+=== threads=0 processo 2/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: padrão
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 77.25 ms
+  criação da sessão ORT: 32.72 ms | tabelas DFT/Mel: 0.24 ms | primeira inferência completa: 44.27 ms
+pico de memória (VmHWM): 84072 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.30     1.29     1.48
+  log-Mel          22.38    22.06    25.05
+  Session::Run     16.94    16.41    20.13
+  total            40.62    39.96    45.42
+
+=== threads=0 processo 3/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: padrão
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 81.72 ms
+  criação da sessão ORT: 31.99 ms | tabelas DFT/Mel: 0.26 ms | primeira inferência completa: 49.46 ms
+pico de memória (VmHWM): 84512 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.36     1.33     1.54
+  log-Mel          24.14    23.98    25.69
+  Session::Run     17.77    16.94    21.92
+  total            43.27    42.52    47.79
+
+=== threads=0 processo 4/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: padrão
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 79.19 ms
+  criação da sessão ORT: 31.10 ms | tabelas DFT/Mel: 0.25 ms | primeira inferência completa: 47.82 ms
+pico de memória (VmHWM): 82236 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.35     1.32     1.51
+  log-Mel          23.95    23.82    25.08
+  Session::Run     17.40    16.68    21.27
+  total            42.69    41.89    46.87
+
+=== threads=0 processo 5/5
+CPU: 13th Gen Intel(R) Core(TM) i5-13400F (16 threads lógicas)
+compilador: 13.3.0 | ONNX Runtime 1.32.0
+modelo: models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx (6.80 MiB) | intra-op threads: padrão
+áudio: /home/gabrielmalves/data/fleurs/pt_br/dev/10021311324523185658.wav (11.82 s)
+
+cold start (início do processo -> primeiro resultado): 78.41 ms
+  criação da sessão ORT: 31.11 ms | tabelas DFT/Mel: 0.25 ms | primeira inferência completa: 47.04 ms
+pico de memória (VmHWM): 84288 kB
+
+latência aquecida, batch 1, 200 repetições (ms):
+  etapa            média      p50      p95
+  leitura wav       1.34     1.32     1.47
+  log-Mel          24.31    24.25    25.65
+  Session::Run     17.83    16.91    21.99
+  total            43.48    42.62    48.25
+
