@@ -1,6 +1,6 @@
 # Avaliação no teste — E3.1 ensemble (C++)
 
-Gerado em 2026-11-26T18:10:49 (commit e0537bc). Logits calculados pelo pipeline C++ (wav → log-Mel → ONNX Runtime).
+Gerado em 2026-11-28T18:47:24 (commit 43f3c22). Logits calculados pelo pipeline C++ (wav → log-Mel → ONNX Runtime).
 
 ## Métricas gerais
 
@@ -69,6 +69,27 @@ Rejeição por limiar (probabilidades calibradas):
 | 10 dB | 4012 | 0.203 | 0.312 | 0.458 |
 | 5 dB | 4012 | 0.163 | 0.275 | 0.495 |
 | 0 dB | 4012 | 0.147 | 0.258 | 0.472 |
+
+## Comparação com outros sistemas (bootstrap pareado)
+
+| system | n | macro_f1 | accuracy |
+|---|---|---|---|
+| E3.1 ensemble (C++) | 4012 | 0.596 | 0.611 |
+| E0.2 | 4012 | 0.332 | 0.332 |
+| E1.2 | 4012 | 0.353 | 0.342 |
+| E2.5c | 4012 | 0.510 | 0.532 |
+| E3.1_s2 | 4012 | 0.559 | 0.567 |
+| E3.1_torch | 4012 | 0.596 | 0.611 |
+
+| comparado com | delta_macro_f1 | ci95_low | ci95_high | p_value | n_boot |
+|---|---|---|---|---|---|
+| E0.2 | 0.264 | 0.245 | 0.282 | 0.000 | 10000 |
+| E1.2 | 0.244 | 0.226 | 0.261 | 0.000 | 10000 |
+| E2.5c | 0.087 | 0.070 | 0.103 | 0.000 | 10000 |
+| E3.1_s2 | 0.037 | 0.024 | 0.051 | 0.000 | 10000 |
+| E3.1_torch | 0.000 | 0.000 | 0.000 | 1.000 | 10000 |
+
+Δ = macro-F1 do E3.1 menos o do outro sistema; p = fração das reamostragens com Δ ≤ 0. A reamostragem é por clipe: com poucos falantes por idioma, o intervalo real é mais largo.
 
 ## Erros com maior confiança (para ouvir)
 
