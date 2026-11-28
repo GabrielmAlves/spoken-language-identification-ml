@@ -6,10 +6,21 @@
 #include <stdexcept>
 
 namespace lid {
+namespace {
 
-Classifier::Classifier(const std::filesystem::path& model_path)
+Ort::SessionOptions session_options(int intra_threads) {
+	Ort::SessionOptions options;
+	if (intra_threads > 0) {
+		options.SetIntraOpNumThreads(intra_threads);
+	}
+	return options;
+}
+
+}
+
+Classifier::Classifier(const std::filesystem::path& model_path, int intra_threads)
 	: env_(ORT_LOGGING_LEVEL_WARNING, "lid"),
-	  session_(env_, model_path.c_str(), Ort::SessionOptions{}),
+	  session_(env_, model_path.c_str(), session_options(intra_threads)),
 	  memory_(Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault)) {
 	Ort::AllocatorWithDefaultOptions allocator;
 	input_name_ = session_.GetInputNameAllocated(0, allocator).get();

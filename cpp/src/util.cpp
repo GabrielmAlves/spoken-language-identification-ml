@@ -56,6 +56,64 @@ std::vector<std::string> json_string_values(const std::string& text, const std::
 	return values;
 }
 
+bool json_number(const std::string& text, const std::string& key, double& value) {
+	const std::regex number_re("\"" + key + "\"\\s*:\\s*(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)");
+	std::smatch match;
+	if (!std::regex_search(text, match, number_re)) {
+		return false;
+	}
+	value = std::stod(match[1].str());
+	return true;
+}
+
+std::vector<std::string> read_csv_column(const std::filesystem::path& path, const std::string& column) {
+	std::ifstream file(path);
+	if (!file) {
+		throw std::runtime_error("não foi possível abrir " + path.string());
+	}
+	auto split = [](const std::string& line) {
+		std::vector<std::string> fields;
+		size_t start = 0;
+		while (true) {
+			const size_t comma = line.find(',', start);
+			fields.push_back(line.substr(start, comma - start));
+			if (comma == std::string::npos) {
+				break;
+			}
+			start = comma + 1;
+		}
+		return fields;
+	};
+	std::string line;
+	if (!std::getline(file, line)) {
+		throw std::runtime_error(path.string() + " está vazio");
+	}
+	if (!line.empty() && line.back() == '\r') {
+		line.pop_back();
+	}
+	const auto header = split(line);
+	const auto it = std::find(header.begin(), header.end(), column);
+	if (it == header.end()) {
+		throw std::runtime_error(path.string() + ": coluna \"" + column + "\" não encontrada");
+	}
+	const auto index = static_cast<size_t>(it - header.begin());
+	std::vector<std::string> values;
+	while (std::getline(file, line)) {
+		if (!line.empty() && line.back() == '\r') {
+			line.pop_back();
+		}
+		if (line.empty()) {
+			continue;
+		}
+		const auto fields = split(line);
+		if (index >= fields.size()) {
+			throw std::runtime_error(path.string() + ": linha com colunas faltando");
+		}
+		values.push_back(fields[index]);
+	}
+	return values;
+}
+
 Comparison compare(const float* got, const float* expected, size_t n, float rtol, float atol) {
 	Comparison result;
 	for (size_t i = 0; i < n; ++i) {

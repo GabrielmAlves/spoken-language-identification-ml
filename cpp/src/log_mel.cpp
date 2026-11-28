@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <random>
 
 namespace lid {
 namespace {
@@ -61,6 +62,23 @@ std::vector<double> fix_length(const std::vector<double>& x, size_t length) {
 	std::vector<double> padded(x);
 	padded.resize(length, 0.0);
 	return padded;
+}
+
+void add_white_noise(std::vector<double>& x, double snr_db, unsigned long long seed) {
+	double power = 0.0;
+	for (const double v : x) {
+		power += v * v;
+	}
+	power /= static_cast<double>(x.size());
+	if (power <= 0.0) {
+		return;
+	}
+	const double sigma = std::sqrt(power / std::pow(10.0, snr_db / 10.0));
+	std::mt19937_64 rng(seed);
+	std::normal_distribution<double> normal(0.0, sigma);
+	for (double& v : x) {
+		v += normal(rng);
+	}
 }
 
 LogMel::LogMel(const PreprocessingConfig& config)

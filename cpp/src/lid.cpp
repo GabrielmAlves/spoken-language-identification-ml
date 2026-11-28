@@ -38,7 +38,15 @@ int main(int argc, char** argv) {
 		if (classifier.n_mels() != config.n_mels || classifier.n_frames() != config.n_frames()) {
 			throw std::runtime_error("o modelo espera outro tamanho de log-Mel");
 		}
-		std::cout << "modelo carregado em " << std::fixed << std::setprecision(1) << elapsed_ms(load_start, Clock::now()) << " ms\n";
+		double temperature = 1.0;
+		const fs::path calibration = model_dir / "calibration.json";
+		if (fs::exists(calibration)) {
+			if (!lid::json_number(lid::read_text(calibration), "temperature", temperature) || !(temperature > 0.0)) {
+				throw std::runtime_error(calibration.string() + " sem \"temperature\" positiva");
+			}
+		}
+		std::cout << "modelo carregado em " << std::fixed << std::setprecision(1) << elapsed_ms(load_start, Clock::now()) << " ms";
+		std::cout << " | temperatura " << std::setprecision(3) << temperature << (fs::exists(calibration) ? " (calibration.json)" : " (sem calibração)") << "\n";
 
 		int failures = 0;
 		for (int a = 2; a < argc; ++a) {
@@ -47,8 +55,11 @@ int main(int argc, char** argv) {
 				const auto t0 = Clock::now();
 				const auto features = log_mel(lid::read_wav(wav, config.sample_rate));
 				const auto t1 = Clock::now();
-				const auto logits = classifier.logits(features.data(), 1);
+				auto logits = classifier.logits(features.data(), 1);
 				const auto t2 = Clock::now();
+				for (float& l : logits) {
+					l = static_cast<float>(l / temperature);
+				}
 				const auto probs = lid::softmax(logits.data(), logits.size());
 				const auto best = static_cast<size_t>(std::max_element(probs.begin(), probs.end()) - probs.begin());
 

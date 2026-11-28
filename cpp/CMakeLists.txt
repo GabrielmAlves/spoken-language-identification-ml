@@ -38,3 +38,9 @@ target_link_libraries(check_pipeline PRIVATE lid_core)
 
 add_executable(lid src/lid.cpp)
 target_link_libraries(lid PRIVATE lid_core)
+
+add_executable(lid_logits src/lid_logits.cpp)
+target_link_libraries(lid_logits PRIVATE lid_core)
+
+add_executable(lid_bench src/lid_bench.cpp)
+target_link_libraries(lid_bench PRIVATE lid_core)

@@ -12,7 +12,7 @@ namespace lid {
 
 class Classifier {
 public:
-	explicit Classifier(const std::filesystem::path& model_path);
+	explicit Classifier(const std::filesystem::path& model_path, int intra_threads = 0);
 
 	std::vector<float> logits(const float* input, int64_t batch);
 	const std::string& input_name() const { return input_name_; }
