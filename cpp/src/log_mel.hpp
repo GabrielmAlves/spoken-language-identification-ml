@@ -24,6 +24,7 @@ double mel_to_hz(double mel);
 std::vector<double> hann_periodic(int n);
 std::vector<double> mel_filterbank(const PreprocessingConfig& config);
 std::vector<double> fix_length(const std::vector<double>& x, size_t length);
+void add_white_noise(std::vector<double>& x, double snr_db, unsigned long long seed);
 
 class LogMel {
 public:
