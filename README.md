@@ -19,7 +19,7 @@ WAV 16 kHz mono → log-Mel 64 × 498 (5 s) → ensemble de 3 CNNs VGG4 com CMVN
 - Latência de 42–74 ms por clipe em CPU (i5-13400F), cold start de ~80–105 ms, modelo de 6,8 MiB.
 - Limitações: acurácia bem menor em vozes masculinas (0,54 × 0,87), herdada do viés de gênero entre os splits do FLEURS, e fragilidade a ruído (macro-F1 de 0,42 a 20 dB de SNR).
 
-Relatório completo da avaliação: [`reports/eval/report.md`](reports/eval/report.md). Benchmark: [`reports/benchmark/`](reports/benchmark/).
+**Relatório técnico do projeto: [`relatorio.md`](relatorio.md).** Saída bruta da avaliação no teste: [`reports/eval/report.md`](reports/eval/report.md). Benchmark: [`reports/benchmark/`](reports/benchmark/).
 
 ## Estrutura
 
@@ -41,7 +41,17 @@ Relatório completo da avaliação: [`reports/eval/report.md`](reports/eval/repo
 - Python 3.12 com [uv](https://docs.astral.sh/uv/), para o pacote `lid`
 - Treino e export: Google Colab (PyTorch); o ambiente local não precisa de torch
 
-O arquivo `lid_cnn.onnx` não é versionado. Gere-o com a seção 5 do `notebooks/colab.ipynb` e coloque-o em `models/e3_1_vgg4_cmvn_ensemble/`.
+## Baixar o modelo
+
+O `lid_cnn.onnx` (6,8 MiB) não fica no git: ele está anexado ao [release v1.0](https://github.com/GabrielmAlves/spoken-language-identification-ml/releases/tag/v1.0).
+
+```bash
+curl -L -o models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx \
+  https://github.com/GabrielmAlves/spoken-language-identification-ml/releases/download/v1.0/lid_cnn.onnx
+echo "ef738393ecec603b831e3fcfe11c5e632a1e65809b0bf4e7c59fdfd52213e9e9  models/e3_1_vgg4_cmvn_ensemble/lid_cnn.onnx" | sha256sum -c
+```
+
+Para gerar o modelo do zero, rode a seção 5 do `notebooks/colab.ipynb`.
 
 ## Compilar
 
